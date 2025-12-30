@@ -1,0 +1,50 @@
+** sch_path: /home/saul/Dropbox/Work/projects/xschema/AMS35_CHARACTERIZATION/CHARACTERIZATION/test_pz.sch
+**.subckt test_pz
+R1 VIN VOUT 10k m=1
+C2 VOUT GND {mycap} m=1
+V1 VIN GND dc 0 ac 1
+C1 VOUT VIN 10p m=1
+**** begin user architecture code
+
+
+
+.param mycap = 1p
+
+.control
+option SPARSE
+
+*AC
+ac dec 20 0.1 1000Meg
+
+*PZ
+pz vin 0 vout 0 cur pz
+print all
+
+shell rm pole.txt
+shell rm zero.txt
+
+pz vin 0 vout 0 vol pol
+
+if  $&pole(1) > -1e30
+	echo POLE1 FOUND
+	wrdata pole.txt all
+else
+	echo POLE1 NOT FOUND
+end
+
+pz vin 0 vout 0 vol zer
+
+if  $&zero(1) > -1e30
+	echo ZERO1 FOUND
+	wrdata zero.txt all
+else
+	echo ZERO1 NOT FOUND
+end
+
+.endc
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end
