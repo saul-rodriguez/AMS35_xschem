@@ -1,4 +1,4 @@
-v {xschem version=3.4.8RC file_version=1.2
+v {xschem version=3.4.8RC file_version=1.3
 * Copyright 2021 Stefan Frederik Schippers
 * 
 * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,30 +16,26 @@ v {xschem version=3.4.8RC file_version=1.2
 }
 G {}
 K {type=nmos
-format="@spiceprefix@name @pinlist @model L=@L W=@W
-+ nf=@nf abdrain=@abdrain absource=@absource lsdrain=@lsdrain lssource=@lssource
-+ dta=@dta
-+ nrd=@nrd nrs=@nrs sa=@sa sb=@sb sd=@sd 
-+ mult=@mult m=@mult"
+format="@spiceprefix@name @pinlist @model L=@L W='@W * @nf '
++ ad=@ad as=@as pd=@pd ps=@ps
++ nrd=@nrd nrs=@nrs  
++ m=@m"
 template="name=m1
 W=1e-6
-L=0.11e-6
-nf=1 
-mult=1
-abdrain=\\"'int((nf+1)/2) * W/nf * 0.30e-6'\\" 
-lsdrain=\\"'2*int((nf+1)/2) * (W/nf + 0.30e-6)'\\"
-absource=\\"'int((nf+2)/2) * W/nf * 0.30e-6'\\" 
-lssource=\\"'2*int((nf+2)/2) * (W/nf + 0.30e-6)'\\"
-nrd=\\"'0.30e-6 / W'\\" nrs=\\"'0.30e-6 / W'\\"
-sa=0.36e-6 sb=0.36e-6 sd=0 dta=0
-lgsource=1.0e-06
-lgdrain=1.0e-06
-model=nmos1v2hvt
+L=0.35e-6
+nf=1
+m=1
+ad=\\"expr('int((@nf + 1)/2) * @W / @nf * 0.5e-6')\\"
+pd=\\"expr('2*int((@nf + 1)/2) * (@W / @nf + 0.5e-6)')\\"
+as=\\"expr('int((@nf + 2)/2) * @W / @nf * 0.5e-6')\\"
+ps=\\"expr('2*int((@nf + 2)/2) * (@W / @nf + 0.5e-6)')\\"
+nrd=\\"expr('0.29e-6 / @W ')\\" nrs=\\"expr('0.5e-6 / @W ')\\"
+model=nmos_ams
 spiceprefix=x
-"
-}
+"}
 V {}
 S {}
+F {}
 E {}
 L 4 7.5 -22.5 7.5 22.5 {}
 L 4 -20 0 2.5 0 {}
@@ -59,11 +55,14 @@ T {S} 22.5 17.5 0 0 0.15 0.15 {layer=7}
 T {D} 22.5 -17.5 2 1 0.15 0.15 {layer=7}
 T {B} 20 -10 0 0 0.15 0.15 {layer=7}
 T {G} -10 -10 0 1 0.15 0.15 {layer=7}
-T {@model} 30 -8.75 2 1 0.2 0.2 {}
-T {@mult x @W / @L} 31.25 13.75 0 0 0.2 0.2 { layer=13}
-T {nf=@nf} 31.25 1.25 0 0 0.2 0.2 { layer=13}
-T {gm=@spice_get_node \\@n.@path@spiceprefix@name\\.nm1[gm]} 30 -10 0 0 0.15 0.15 {layer=15}
+T {@model} 30 1.25 2 1 0.2 0.2 {}
+T {( @nf * @W ) / @L
+m = @m} 31.25 13.75 0 0 0.15 0.15 { layer=13}
+T {LVT} 0 -17.5 0 1 0.15 0.15 { layer=13}
+T {nf=@nf} 31.25 1.25 0 0 0.15 0.15 { layer=13}
+T {gm=@spice_get_node \\@m.@path\\x@name\\.m_@model\\[gm]} 30 -20 0 0 0.1 0.1 {layer=15}
 T {vgs=expr(@#1:spice_get_voltage - @#2:spice_get_voltage )
 vds=expr(@#0:spice_get_voltage - @#2:spice_get_voltage )} 5 17.5 0 1 0.07000000000000001 0.07000000000000001 {layer=15}
-T {\\@n.@path@spiceprefix@name\\.nm1} 5 -40 0 1 0.1 0.1 {}
-T {ids=@spice_get_node i(\\@n.@path@spiceprefix@name\\.nm1[ids])} 30 -30 0 0 0.15 0.15 {layer=17}
+T {id=@spice_get_node i(\\@m.@path\\x@name\\.m_@model\\[id])} 30 -25 0 0 0.1 0.1 {layer=17}
+T {id=@spice_get_node i(\\@@path@name\\[id])} -20 5 0 0 0.07000000000000001 0.07000000000000001 {layer=17}
+T {gm=@spice_get_node \\@@path@name\\[gm]} -20 10 0 0 0.07000000000000001 0.07000000000000001 {layer=17}

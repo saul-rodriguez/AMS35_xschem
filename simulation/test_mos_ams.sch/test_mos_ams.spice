@@ -1,0 +1,33 @@
+** sch_path: /home/saul/Dropbox/Work/projects/xschema/AMS35_xschem/test_mos_ams.sch
+**.subckt test_mos_ams
+V1 G 0 0.5
+V2 D 0 0.6
+xm1 D G 0 0 nmos_ams L=0.35e-6 W='1e-6 * 1 ' ad=5e-13 as=5e-13 pd=3e-06 ps=3e-06 nrd=0.29 nrs=0.5 m=1
+xm2 D G 0 0 nmos_ams L=0.35e-6 W='1e-6 * 1 ' ad=5e-13 as=5e-13 pd=3e-06 ps=3e-06 nrd=0.29 nrs=0.5 m=1
+V3 DP GP 0.7
+V4 DP 0 0.7
+xm3 0 GP DP DP pmos_ams L=0.35e-6 W='1e-6 * 1 ' ad=5e-13 as=5e-13 pd=3e-06 ps=3e-06 nrd=0.29 nrs=0.5 m=1
+xm4 0 GP DP DP pmos_ams L=0.35e-6 W='1e-6 * 1 ' ad=5e-13 as=5e-13 pd=3e-06 ps=3e-06 nrd=0.29 nrs=0.5 m=1
+**** begin user architecture code
+
+
+*.include /home/saul/Dropbox/Work/projects/ngspice/AMS_NGSPICE/hspiceS/c35/cmos49/tm/modn.mod
+.include /home/saul/Dropbox/Work/projects/ngspice/AMS_NGSPICE/ngspice/ams_cmos.inc
+.option temp=21
+.option savecurrents
+.save all @m.xm1.m_nmos_ams[id] @m.xm1.m_nmos_ams[gm]
++ @m.xm2.m_nmos_ams[id] @m.xm2.m_nmos_ams[gm]
++ @m.xm3.m_pmos_ams[id] @m.xm3.m_pmos_ams[gm]
++ @m.xm4.m_pmos_ams[id] @m.xm4.m_pmos_ams[gm]
+
+.control
+op
+write test_mos_ams.raw
+.endc
+
+
+
+
+**** end user architecture code
+**.ends
+.end

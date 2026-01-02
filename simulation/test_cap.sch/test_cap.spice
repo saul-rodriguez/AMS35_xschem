@@ -1,0 +1,31 @@
+** sch_path: /home/saul/Dropbox/Work/projects/xschema/AMS35_xschem/test_cap.sch
+**.subckt test_cap
+V4 VIN 0 dc 1 ac 1
+R1 VIN VOUT 1 m=1
+XC1 VOUT 0 cpoly area=1e-10 peri=4e-05 m=2
+**** begin user architecture code
+
+
+.lib /home/saul/Dropbox/Work/projects/ngspice/AMS_NGSPICE/ngspice/cap.lib tm
+
+.option temp=21
+.option savecurrents
+.save all
+
+.control
+op
+write test_cap.raw
+
+pz vin 0 vout 0 vol pz
+
+show all
+print all
+
+.endc
+
+
+
+
+**** end user architecture code
+**.ends
+.end

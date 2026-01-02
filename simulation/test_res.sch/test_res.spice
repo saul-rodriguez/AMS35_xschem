@@ -1,0 +1,25 @@
+** sch_path: /home/saul/Dropbox/Work/projects/xschema/AMS35_xschem/test_res.sch
+**.subckt test_res
+V4 DP 0 1.0
+XR1 0 DP rpolyh w=1e-6 l=1e-6
+**** begin user architecture code
+
+
+.lib /home/saul/Dropbox/Work/projects/ngspice/AMS_NGSPICE/ngspice/res.lib tm
+
+
+.option temp=21
+.option savecurrents
+.save all
+
+.control
+op
+write test_res.raw
+.endc
+
+
+
+
+**** end user architecture code
+**.ends
+.end

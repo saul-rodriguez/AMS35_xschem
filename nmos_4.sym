@@ -56,9 +56,10 @@ T {D} 22.5 -17.5 2 1 0.15 0.15 {layer=7}
 T {B} 20 -10 0 0 0.15 0.15 {layer=7}
 T {G} -10 -10 0 1 0.15 0.15 {layer=7}
 T {@model} 30 1.25 2 1 0.2 0.2 {}
-T {@m x @W / @L} 31.25 13.75 0 0 0.2 0.2 { layer=13}
+T {( @nf * @W ) / @L
+m = @m} 31.25 13.75 0 0 0.15 0.15 { layer=13}
 T {LVT} 0 -17.5 0 1 0.15 0.15 { layer=13}
-T {nf=@nf} 31.25 1.25 0 0 0.2 0.2 { layer=13}
+T {nf=@nf} 31.25 1.25 0 0 0.15 0.15 { layer=13}
 T {gm=@spice_get_node \\@m.@path@name\\[gm]} 30 -20 0 0 0.1 0.1 {layer=15}
 T {vgs=expr(@#1:spice_get_voltage - @#2:spice_get_voltage )
 vds=expr(@#0:spice_get_voltage - @#2:spice_get_voltage )} 5 17.5 0 1 0.07000000000000001 0.07000000000000001 {layer=15}
